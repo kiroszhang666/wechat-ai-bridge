@@ -1,0 +1,21 @@
+# Example systemd unit. Adjust paths and user before installing:
+#   sudo cp systemd/wechat-bridge.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now wechat-bridge
+[Unit]
+Description=WeChat ClawBot AI bridge (message queue only; external worker executes tasks)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/wechat-ai-bridge
+ExecStart=/usr/bin/python3 /opt/wechat-ai-bridge/bridge.py serve
+Restart=on-failure
+RestartSec=5
+StartLimitIntervalSec=300
+StartLimitBurst=10
+TimeoutStopSec=20
+KillMode=control-group
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

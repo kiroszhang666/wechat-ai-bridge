@@ -1,0 +1,9 @@
+state/
+logs/
+run/
+__pycache__/
+*.db
+*.db-wal
+*.db-shm
+credentials.json
+pending_login.json
